@@ -2,6 +2,7 @@
 
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 describe('user', function () {
     test('can\'t open the products list', function () {
@@ -116,5 +117,17 @@ describe('admin', function () {
 
         $this->actingAs($admin)->delete(route('products.destroy', $product))->assertSessionHasNoErrors()->assertRedirect(route('products.index'));
         $this->assertDatabaseCount('products', 0);
+    });
+
+    test('deleting a product also deletes its image', function () {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+        $path = 'product-images/etb.jpg';
+        Storage::disk('public')->put($path, 'fake image');
+        $product = Product::factory()->create(['image_path' => $path]);
+
+        $this->actingAs($admin)->delete(route('products.destroy', $product))->assertRedirect(route('products.index'));
+
+        Storage::disk('public')->assertMissing($path);
     });
 });
