@@ -12,7 +12,7 @@ class SetPolicy
      */
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -20,7 +20,7 @@ class SetPolicy
      */
     public function view(User $user, Set $set): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -28,7 +28,7 @@ class SetPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -36,7 +36,7 @@ class SetPolicy
      */
     public function update(User $user, Set $set): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -44,6 +44,6 @@ class SetPolicy
      */
     public function delete(User $user, Set $set): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 }
