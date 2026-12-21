@@ -10,8 +10,15 @@ export type User = {
     [key: string]: unknown;
 };
 
+export type Can = {
+    viewProducts: boolean;
+    viewSets: boolean;
+    viewTcgs: boolean;
+};
+
 export type Auth = {
     user: User;
+    can: Can;
 };
 
 export type TwoFactorSetupData = {

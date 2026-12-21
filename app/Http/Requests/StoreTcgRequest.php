@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Tcg;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -12,7 +13,7 @@ class StoreTcgRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('create', Tcg::class);
     }
 
     /**

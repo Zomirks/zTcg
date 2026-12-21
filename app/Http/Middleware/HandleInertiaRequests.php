@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use App\Enums\ProductCondition;
 use App\Enums\ProductType;
+use App\Models\Product;
+use App\Models\Set;
+use App\Models\Tcg;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
@@ -43,6 +46,11 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                'can' => [
+                    'viewProducts' => (bool) $request->user()?->can('viewAny', Product::class),
+                    'viewSets' => (bool) $request->user()?->can('viewAny', Set::class),
+                    'viewTcgs' => (bool) $request->user()?->can('viewAny', Tcg::class),
+                ],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'flash' => [

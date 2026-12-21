@@ -13,7 +13,7 @@ class UpdateSetRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('update', $this->route('set'));
     }
 
     /**

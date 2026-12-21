@@ -1,5 +1,6 @@
 import type { InertiaLinkProps } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
+import type { Can } from '@/types/auth';
 
 export type BreadcrumbItem = {
     title: string;
@@ -10,5 +11,6 @@ export type NavItem = {
     title: string;
     href: NonNullable<InertiaLinkProps['href']>;
     icon?: LucideIcon | null;
+    ability?: keyof Can;
     isActive?: boolean;
 };

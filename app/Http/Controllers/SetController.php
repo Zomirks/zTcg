@@ -17,6 +17,7 @@ class SetController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Set::class);
         $sets = Set::with('tcg')->get();
 
         return Inertia::render('sets/index', [
@@ -41,8 +42,6 @@ class SetController extends Controller
      */
     public function store(StoreSetRequest $request)
     {
-        $this->authorize('create', Set::class);
-
         $data = $request->safe()->except(['logo']);
         if ($request->hasFile('logo')) {
             $data['logo_path'] = $request->file('logo')->store('set-logos', 'public');
@@ -82,7 +81,6 @@ class SetController extends Controller
      */
     public function update(UpdateSetRequest $request, Set $set)
     {
-        $this->authorize('update', $set);
         $data = $request->safe()->except(['logo']);
         if ($request->hasFile('logo')) {
             if ($set->logo_path) {
@@ -105,6 +103,9 @@ class SetController extends Controller
     {
         $this->authorize('delete', $set);
 
+        if ($set->logo_path) {
+            Storage::disk('public')->delete($set->logo_path);
+        }
         $set->delete();
 
         return redirect()

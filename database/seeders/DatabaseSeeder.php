@@ -6,7 +6,6 @@ use App\Models\CollectionItem;
 use App\Models\Product;
 use App\Models\Tcg;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -16,10 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $admin = User::factory()->admin()->create([
+            'name' => 'admin',
+            'email' => 'admin@example.com',
+        ]);
+
         $user = User::factory()->create([
-            'name' => 'Zomirks',
-            'email' => 'contact@zomirks.fr',
-            'password' => 'test',
+            'name' => 'user',
+            'email' => 'user@example.com',
         ]);
 
         $pokemon = Tcg::create([
@@ -71,11 +74,7 @@ class DatabaseSeeder extends Seeder
             ['set_id' => $op15->id],
         )->create();
 
-        CollectionItem::factory()
-            ->count(10)
-            ->sequence(fn () => [
-                'product_id' => $products->random()->id,
-            ])
-            ->create(['user_id' => $user->id]);
+        CollectionItem::factory()->count(10)->recycle($products)->for($user)->create();
+        CollectionItem::factory()->count(10)->recycle($products)->for($admin)->create();
     }
 }

@@ -33,37 +33,38 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGridIcon,
     },
     {
-        title: 'Produits',
-        href: products.index(),
-        icon: BarcodeIcon,
-    },
-    {
-        title: 'Sets',
-        href: sets.index(),
-        icon: ComponentIcon,
-    },
-    {
-        title: 'TCG',
-        href: tcgs.index(),
-        icon: BadgeCheckIcon,
-    },
-    {
         title: 'Ma Collection',
         href: collectionItems.index(),
         icon: PackageIcon,
     },
 ];
 
+const adminNavItems: NavItem[] = [
+    {
+        title: 'Produits',
+        href: products.index(),
+        ability: 'viewProducts',
+        icon: BarcodeIcon,
+    },
+    {
+        title: 'Sets',
+        href: sets.index(),
+        ability: 'viewSets',
+        icon: ComponentIcon,
+    },
+    {
+        title: 'TCG',
+        href: tcgs.index(),
+        ability: 'viewTcgs',
+        icon: BadgeCheckIcon,
+    },
+];
+
 // const footerNavItems: NavItem[] = [
 //     {
 //         title: 'Repository',
-//         href: 'https://github.com/laravel/react-starter-kit',
+//         href: 'https://github.com/Zomirks/zTcg',
 //         icon: FolderGit2,
-//     },
-//     {
-//         title: 'Documentation',
-//         href: 'https://laravel.com/docs/starter-kits#react',
-//         icon: BookOpen,
 //     },
 // ];
 
@@ -84,6 +85,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />
+                <NavMain items={adminNavItems} label="Administration" />
             </SidebarContent>
 
             <SidebarFooter>
