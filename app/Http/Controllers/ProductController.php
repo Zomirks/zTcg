@@ -20,6 +20,7 @@ class ProductController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Product::class);
         $products = Product::with('set.tcg')->get();
 
         return Inertia::render('products/index', array_merge(
@@ -49,8 +50,6 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
-        $this->authorize('create', Product::class);
-
         $data = $request->safe()->except(['image']);
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('product-images', 'public');
@@ -94,7 +93,6 @@ class ProductController extends Controller
      */
     public function update(UpdateProductRequest $request, Product $product)
     {
-        $this->authorize('update', $product);
         $data = $request->safe()->except(['image']);
 
         if ($request->hasFile('image') || $request->boolean('remove_image')) {
@@ -128,6 +126,10 @@ class ProductController extends Controller
     public function destroy(Request $request, Product $product)
     {
         $this->authorize('delete', $product);
+
+        if ($product->image_path) {
+            Storage::disk('public')->delete($product->image_path);
+        }
         $product->delete();
 
         return redirect()

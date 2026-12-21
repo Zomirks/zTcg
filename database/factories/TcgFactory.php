@@ -19,7 +19,7 @@ class TcgFactory extends Factory
     {
         return [
             'name' => fake()->randomElement(['Pokémon', 'One Piece']),
-            'logo_path' => fake()->imageUrl(),
+            'logo_path' => null,
             'description' => fake()->sentence(),
         ];
     }

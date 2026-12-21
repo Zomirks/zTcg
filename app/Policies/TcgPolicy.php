@@ -12,7 +12,7 @@ class TcgPolicy
      */
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -20,7 +20,7 @@ class TcgPolicy
      */
     public function view(User $user, Tcg $tcg): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -28,7 +28,7 @@ class TcgPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -36,7 +36,7 @@ class TcgPolicy
      */
     public function update(User $user, Tcg $tcg): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     /**
@@ -44,6 +44,6 @@ class TcgPolicy
      */
     public function delete(User $user, Tcg $tcg): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 }

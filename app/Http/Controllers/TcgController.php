@@ -16,6 +16,7 @@ class TcgController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Tcg::class);
         $tcgs = Tcg::all();
 
         return Inertia::render('tcgs/index', [
@@ -38,8 +39,6 @@ class TcgController extends Controller
      */
     public function store(StoreTcgRequest $request)
     {
-        $this->authorize('create', Tcg::class);
-
         $data = $request->safe()->except(['logo']);
         if ($request->hasFile('logo')) {
             $data['logo_path'] = $request->file('logo')->store('tcg-logos', 'public');
@@ -76,8 +75,6 @@ class TcgController extends Controller
      */
     public function update(UpdateTcgRequest $request, Tcg $tcg)
     {
-        $this->authorize('update', $tcg);
-
         $data = $request->safe()->except(['logo']);
         if ($request->hasFile('logo')) {
             if ($tcg->logo_path) {
@@ -100,6 +97,9 @@ class TcgController extends Controller
     {
         $this->authorize('delete', $tcg);
 
+        if ($tcg->logo_path) {
+            Storage::disk('public')->delete($tcg->logo_path);
+        }
         $tcg->delete();
 
         return redirect()
