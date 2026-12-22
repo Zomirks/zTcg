@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\Set;
 use App\Models\Tcg;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -18,9 +19,9 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
+    #[Authorize('viewAny', Product::class)]
     public function index()
     {
-        $this->authorize('viewAny', Product::class);
         $products = Product::with('set.tcg')->get();
 
         return Inertia::render('products/index', array_merge(
@@ -32,10 +33,9 @@ class ProductController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    #[Authorize('create', Product::class)]
     public function create()
     {
-        $this->authorize('create', Product::class);
-
         return Inertia::render('products/create', array_merge(
             [
                 'sets' => Set::with('tcg')->orderBy('release_date', 'desc')->get(),
@@ -72,10 +72,9 @@ class ProductController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    #[Authorize('update', 'product')]
     public function edit(Request $request, Product $product)
     {
-        $this->authorize('update', $product);
-
         $product->load('set.tcg');
 
         return Inertia::render('products/edit', array_merge(
@@ -123,10 +122,9 @@ class ProductController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    #[Authorize('delete', 'product')]
     public function destroy(Request $request, Product $product)
     {
-        $this->authorize('delete', $product);
-
         if ($product->image_path) {
             Storage::disk('public')->delete($product->image_path);
         }

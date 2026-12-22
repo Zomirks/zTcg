@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateSetRequest;
 use App\Models\Set;
 use App\Models\Tcg;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -15,9 +16,9 @@ class SetController extends Controller
     /**
      * Display a listing of the resource.
      */
+    #[Authorize('viewAny', Set::class)]
     public function index()
     {
-        $this->authorize('viewAny', Set::class);
         $sets = Set::with('tcg')->get();
 
         return Inertia::render('sets/index', [
@@ -28,10 +29,9 @@ class SetController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    #[Authorize('create', Set::class)]
     public function create()
     {
-        $this->authorize('create', Set::class);
-
         return Inertia::render('sets/create', [
             'tcgs' => Tcg::all(),
         ]);
@@ -64,10 +64,9 @@ class SetController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    #[Authorize('update', 'set')]
     public function edit(Request $request, Set $set)
     {
-        $this->authorize('update', $set);
-
         $set->load('tcg');
 
         return Inertia::render('sets/edit', [
@@ -99,10 +98,9 @@ class SetController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    #[Authorize('delete', 'set')]
     public function destroy(Request $request, Set $set)
     {
-        $this->authorize('delete', $set);
-
         if ($set->logo_path) {
             Storage::disk('public')->delete($set->logo_path);
         }

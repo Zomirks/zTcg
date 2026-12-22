@@ -6,6 +6,7 @@ use App\Http\Requests\StoreTcgRequest;
 use App\Http\Requests\UpdateTcgRequest;
 use App\Models\Tcg;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -14,9 +15,9 @@ class TcgController extends Controller
     /**
      * Display a listing of the resource.
      */
+    #[Authorize('viewAny', Tcg::class)]
     public function index()
     {
-        $this->authorize('viewAny', Tcg::class);
         $tcgs = Tcg::all();
 
         return Inertia::render('tcgs/index', [
@@ -27,10 +28,9 @@ class TcgController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    #[Authorize('create', Tcg::class)]
     public function create()
     {
-        $this->authorize('create', Tcg::class);
-
         return Inertia::render('tcgs/create');
     }
 
@@ -61,10 +61,9 @@ class TcgController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    #[Authorize('update', 'tcg')]
     public function edit(Request $request, Tcg $tcg)
     {
-        $this->authorize('update', $tcg);
-
         return Inertia::render('tcgs/edit', [
             'tcg' => $tcg,
         ]);
@@ -93,10 +92,9 @@ class TcgController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    #[Authorize('delete', 'tcg')]
     public function destroy(Request $request, Tcg $tcg)
     {
-        $this->authorize('delete', $tcg);
-
         if ($tcg->logo_path) {
             Storage::disk('public')->delete($tcg->logo_path);
         }

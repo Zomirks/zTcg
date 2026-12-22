@@ -8,6 +8,7 @@ use App\Models\CollectionItem;
 use App\Models\Product;
 use App\Models\Tcg;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Inertia;
 
 class CollectionItemController extends Controller
@@ -31,9 +32,9 @@ class CollectionItemController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    #[Authorize('create', CollectionItem::class)]
     public function create()
     {
-        $this->authorize('create', CollectionItem::class);
         $products = Product::with('set.tcg')->get();
 
         return Inertia::render('collection-items/create', [
@@ -57,10 +58,9 @@ class CollectionItemController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    #[Authorize('update', 'collection_item')]
     public function edit(Request $request, CollectionItem $collectionItem)
     {
-        $this->authorize('update', $collectionItem);
-
         $collectionItem->load('product.set.tcg');
         $products = Product::with('set.tcg')->get();
 
@@ -86,9 +86,9 @@ class CollectionItemController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    #[Authorize('delete', 'collection_item')]
     public function destroy(Request $request, CollectionItem $collectionItem)
     {
-        $this->authorize('delete', $collectionItem);
         $collectionItem->delete();
 
         return redirect()
