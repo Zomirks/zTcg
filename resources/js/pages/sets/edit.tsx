@@ -62,9 +62,9 @@ export default function Edit({ set, tcgs }: Props) {
     );
 }
 
-Edit.layout = {
+Edit.layout = ({ set }: Props) => ({
     breadcrumbs: [
-        { title: 'Set', href: sets.index() },
-        { title: 'Modifier un set', href: '' },
+        { title: 'Sets', href: sets.index() },
+        { title: set.name, href: '' },
     ],
-};
+});

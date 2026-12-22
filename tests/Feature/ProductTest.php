@@ -4,6 +4,20 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
+test('guest is redirected to login', function (string $method, string $route) {
+    $product = Product::factory()->create();
+
+    $this->{$method}(route($route, $product))
+        ->assertRedirect(route('login'));
+})->with([
+    'index' => ['get', 'products.index'],
+    'create' => ['get', 'products.create'],
+    'store' => ['post', 'products.store'],
+    'edit' => ['get', 'products.edit'],
+    'update' => ['put', 'products.update'],
+    'destroy' => ['delete', 'products.destroy'],
+]);
+
 describe('user', function () {
     test('can\'t open the products list', function () {
         $user = User::factory()->create();
@@ -130,4 +144,15 @@ describe('admin', function () {
 
         Storage::disk('public')->assertMissing($path);
     });
+});
+
+test('image_url points to the public disk and is null without an image', function () {
+    $product = Product::factory()->create(['image_path' => 'product-images/a.jpg']);
+
+    expect($product->toArray()['image_url'])
+        ->toBe(Storage::disk('public')->url('product-images/a.jpg'));
+
+    $product->update(['image_path' => null]);
+
+    expect($product->image_url)->toBeNull();
 });

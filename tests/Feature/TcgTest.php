@@ -4,6 +4,20 @@ use App\Models\Tcg;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
+test('guest is redirected to login', function (string $method, string $route) {
+    $tcg = Tcg::factory()->create();
+
+    $this->{$method}(route($route, $tcg))
+        ->assertRedirect(route('login'));
+})->with([
+    'index' => ['get', 'tcgs.index'],
+    'create' => ['get', 'tcgs.create'],
+    'store' => ['post', 'tcgs.store'],
+    'edit' => ['get', 'tcgs.edit'],
+    'update' => ['put', 'tcgs.update'],
+    'destroy' => ['delete', 'tcgs.destroy'],
+]);
+
 describe('user', function () {
     test('can\'t open the tcgs list', function () {
         $user = User::factory()->create();

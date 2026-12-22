@@ -6,12 +6,17 @@ use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guest is redirected to login', function (string $method, string $route) {
-    $this->{$method}(route($route))
+    $item = CollectionItem::factory()->create();
+
+    $this->{$method}(route($route, $item))
         ->assertRedirect(route('login'));
 })->with([
     'index' => ['get', 'collection-items.index'],
     'create' => ['get', 'collection-items.create'],
     'store' => ['post', 'collection-items.store'],
+    'edit' => ['get', 'collection-items.edit'],
+    'update' => ['put', 'collection-items.update'],
+    'destroy' => ['delete', 'collection-items.destroy'],
 ]);
 
 test('user only sees their own collection items', function () {
@@ -123,4 +128,48 @@ test('only owner can delete their item', function () {
         ->assertRedirect(route('collection-items.index'));
 
     $this->assertModelMissing($item);
+});
+
+test('another user gets 403 on update even with an invalid payload', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $item = CollectionItem::factory()->for($owner)->create();
+
+    $this->actingAs($otherUser)
+        ->put(route('collection-items.update', $item), ['quantity' => 0])
+        ->assertForbidden();
+});
+
+test('another user cannot open the edit page', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $item = CollectionItem::factory()->for($owner)->create();
+
+    $this->actingAs($otherUser)
+        ->get(route('collection-items.edit', $item))
+        ->assertForbidden();
+});
+
+test('owner can open the edit page', function () {
+    $owner = User::factory()->create();
+    $item = CollectionItem::factory()->for($owner)->create();
+
+    $this->actingAs($owner)
+        ->get(route('collection-items.edit', $item))
+        ->assertOk();
+});
+
+test('admin cannot update another user item', function () {
+    $owner = User::factory()->create();
+    $admin = User::factory()->admin()->create();
+    $item = CollectionItem::factory()->for($owner)->create(['purchase_price' => 60]);
+
+    $this->actingAs($admin)
+        ->put(route('collection-items.update', $item), ['purchase_price' => 45])
+        ->assertForbidden();
+
+    $this->assertDatabaseHas('collection_items', [
+        'id' => $item->id,
+        'purchase_price' => 60,
+    ]);
 });

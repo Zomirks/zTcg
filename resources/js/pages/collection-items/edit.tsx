@@ -1,3 +1,4 @@
+import type { SharedPageProps } from '@inertiajs/core';
 import { Head, useForm } from '@inertiajs/react';
 import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
 import collectionItems from '@/routes/collection-items';
@@ -60,9 +61,21 @@ export default function Edit({ collection_item, products, tcgs }: Props) {
     );
 }
 
-Edit.layout = {
+Edit.layout = ({
+    collection_item,
+    enums,
+}: Props & Pick<SharedPageProps, 'enums'>) => ({
     breadcrumbs: [
         { title: 'Ma collection', href: collectionItems.index() },
-        { title: 'Modifier', href: '' },
+        {
+            title:
+                collection_item.product.name ??
+                enums.productTypes.find(
+                    (type) =>
+                        type.value === collection_item.product.product_type,
+                )?.label ??
+                'Modifier',
+            href: '',
+        },
     ],
-};
+});

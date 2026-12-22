@@ -4,6 +4,20 @@ use App\Models\Set;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
+test('guest is redirected to login', function (string $method, string $route) {
+    $set = Set::factory()->create();
+
+    $this->{$method}(route($route, $set))
+        ->assertRedirect(route('login'));
+})->with([
+    'index' => ['get', 'sets.index'],
+    'create' => ['get', 'sets.create'],
+    'store' => ['post', 'sets.store'],
+    'edit' => ['get', 'sets.edit'],
+    'update' => ['put', 'sets.update'],
+    'destroy' => ['delete', 'sets.destroy'],
+]);
+
 describe('user', function () {
     test('can\'t open the sets list', function () {
         $user = User::factory()->create();
@@ -130,4 +144,15 @@ describe('admin', function () {
 
         Storage::disk('public')->assertMissing($path);
     });
+});
+
+test('logo_url points to the public disk and is null without an image', function () {
+    $set = Set::factory()->create(['logo_path' => 'set-logo/a.jpg']);
+
+    expect($set->toArray()['logo_url'])
+        ->toBe(Storage::disk('public')->url('set-logo/a.jpg'));
+
+    $set->update(['logo_path' => null]);
+
+    expect($set->logo_url)->toBeNull();
 });
