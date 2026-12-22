@@ -124,3 +124,13 @@ test('only owner can delete their item', function () {
 
     $this->assertModelMissing($item);
 });
+
+test('another user gets 403 on update even with an invalid payload', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $item = CollectionItem::factory()->for($owner)->create();
+
+    $this->actingAs($otherUser)
+        ->put(route('collection-items.update', $item), ['quantity' => 0])
+        ->assertForbidden();
+});

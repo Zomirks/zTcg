@@ -47,7 +47,6 @@ class CollectionItemController extends Controller
      */
     public function store(StoreCollectionItemRequest $request)
     {
-        $this->authorize('create', CollectionItem::class);
         $request->user()->collectionItems()->create($request->validated());
 
         return redirect()
@@ -77,7 +76,6 @@ class CollectionItemController extends Controller
      */
     public function update(UpdateCollectionItemRequest $request, CollectionItem $collectionItem)
     {
-        $this->authorize('update', $collectionItem);
         $collectionItem->update($request->validated());
 
         return redirect()
