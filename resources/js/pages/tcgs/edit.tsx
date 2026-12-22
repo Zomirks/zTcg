@@ -48,9 +48,9 @@ export default function Edit({ tcg }: Props) {
     );
 }
 
-Edit.layout = {
+Edit.layout = ({ tcg }: Props) => ({
     breadcrumbs: [
         { title: 'TCG', href: tcgs.index() },
-        { title: 'Modifier une licence TCG', href: '' },
+        { title: tcg.name, href: '' },
     ],
-};
+});

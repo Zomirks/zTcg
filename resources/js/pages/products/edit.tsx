@@ -58,9 +58,16 @@ export default function Edit({
     );
 }
 
-Edit.layout = {
+Edit.layout = ({ product, productTypes }: Props) => ({
     breadcrumbs: [
         { title: 'Produits', href: products.index() },
-        { title: 'Modifier', href: '' },
+        {
+            title:
+                product.name ??
+                productTypes.find((type) => type.value === product.product_type)
+                    ?.label ??
+                'Modifier',
+            href: '',
+        },
     ],
-};
+});
