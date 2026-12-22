@@ -131,3 +131,14 @@ describe('admin', function () {
         Storage::disk('public')->assertMissing($path);
     });
 });
+
+test('logo_url points to the public disk and is null without an image', function () {
+    $set = Set::factory()->create(['logo_path' => 'set-logo/a.jpg']);
+
+    expect($set->toArray()['logo_url'])
+        ->toBe(Storage::disk('public')->url('set-logo/a.jpg'));
+
+    $set->update(['logo_path' => null]);
+
+    expect($set->logo_url)->toBeNull();
+});

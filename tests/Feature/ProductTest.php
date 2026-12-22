@@ -131,3 +131,14 @@ describe('admin', function () {
         Storage::disk('public')->assertMissing($path);
     });
 });
+
+test('image_url points to the public disk and is null without an image', function () {
+    $product = Product::factory()->create(['image_path' => 'product-images/a.jpg']);
+
+    expect($product->toArray()['image_url'])
+        ->toBe(Storage::disk('public')->url('product-images/a.jpg'));
+
+    $product->update(['image_path' => null]);
+
+    expect($product->image_url)->toBeNull();
+});
