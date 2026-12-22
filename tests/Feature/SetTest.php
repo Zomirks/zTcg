@@ -4,6 +4,20 @@ use App\Models\Set;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
+test('guest is redirected to login', function (string $method, string $route) {
+    $set = Set::factory()->create();
+
+    $this->{$method}(route($route, $set))
+        ->assertRedirect(route('login'));
+})->with([
+    'index' => ['get', 'sets.index'],
+    'create' => ['get', 'sets.create'],
+    'store' => ['post', 'sets.store'],
+    'edit' => ['get', 'sets.edit'],
+    'update' => ['put', 'sets.update'],
+    'destroy' => ['delete', 'sets.destroy'],
+]);
+
 describe('user', function () {
     test('can\'t open the sets list', function () {
         $user = User::factory()->create();

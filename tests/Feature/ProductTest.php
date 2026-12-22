@@ -4,6 +4,20 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
+test('guest is redirected to login', function (string $method, string $route) {
+    $product = Product::factory()->create();
+
+    $this->{$method}(route($route, $product))
+        ->assertRedirect(route('login'));
+})->with([
+    'index' => ['get', 'products.index'],
+    'create' => ['get', 'products.create'],
+    'store' => ['post', 'products.store'],
+    'edit' => ['get', 'products.edit'],
+    'update' => ['put', 'products.update'],
+    'destroy' => ['delete', 'products.destroy'],
+]);
+
 describe('user', function () {
     test('can\'t open the products list', function () {
         $user = User::factory()->create();
